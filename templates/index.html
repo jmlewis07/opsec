@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Military Verification Form</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/webcam.js') }}" defer></script>
+    <style>
+        body {
+            background-image: url('https://www.transparenttextures.com/patterns/camo.png');
+            background-color: #1c1c1c;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        h1 { text-align: center; margin-bottom: 30px; }
+        form {
+            background-color: rgba(0,0,0,0.7);
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: auto;
+        }
+        input, button {
+            width: 100%; padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px; border: none;
+        }
+        #camera { width: 100%; margin-top: 10px; }
+        #loading {
+            display: none;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .loader {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .success {
+            display: none;
+            background-color: #28a745;
+            color: white;
+            padding: 10px;
+            margin: 15px auto;
+            border-radius: 5px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>Military Identity Verification</h1>
+    <form id="verifyForm" action="/submit" method="post" enctype="multipart/form-data">
+        <label>Email:</label>
+        <input type="email" name="email" required>
+        <label>ID Image:</label>
+        <input type="file" name="id_image" accept="image/*" required>
+        <p><strong>Capture Selfie from Webcam:</strong></p>
+        <video id="camera" autoplay></video>
+        <canvas id="snapshot" style="display:none;"></canvas>
+        <img id="selfiePreview" style="display:none; width:100%; margin-top:10px; border-radius:10px;"/>
+        <button type="button" id="capture_btn">Capture Selfie</button>
+        <input type="hidden" name="selfie_data" id="selfie_data">
+        <button type="submit">Submit for Verification</button>
+        <div id="loading">
+            <div class="loader"></div>
+            <p>Please wait... submitting</p>
+        </div>
+    </form>
+    <script>
+    const form = document.getElementById("verifyForm");
+    const loading = document.getElementById("loading");
+    form.addEventListener("submit", function(e) {
+        loading.style.display = "block";
+    });
+    </script>
+</body>
+</html>

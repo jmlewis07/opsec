@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Personal Information | OPSEC</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0; padding: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #0b121b;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .bg-watermark {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(12,17,32,0.95);
+        }
+        .bg-watermark:before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 60vw; height: 60vw; max-width: 850px; max-height: 850px;
+            min-width: 340px; min-height: 340px;
+            background: url('/static/img/dod-logo.png') center center no-repeat;
+            background-size: contain;
+            opacity: 0.11;
+            transform: translate(-50%,-50%);
+            z-index: 1;
+        }
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 54px;
+            background: #163a56d9;
+            display: flex; align-items: center; z-index: 10;
+            border-bottom: 2px solid #213c5e;
+        }
+        .navbar a {
+            color: #e8ecec; text-decoration: none; font-weight: 600;
+            font-size: 1.12em; padding: 0 28px;
+            letter-spacing: 0.7px;
+        }
+        .navbar a:hover { background: #20416a; }
+        .form-card {
+            position: relative;
+            z-index: 2;
+            margin: 92px auto 0 auto;
+            max-width: 390px;
+            background: rgba(22,38,54, 0.76);
+            border-radius: 18px;
+            box-shadow: 0 10px 48px #1a355a77;
+            border: 1.7px solid #325276;
+            padding: 36px 36px 22px 36px;
+            display: flex; flex-direction: column;
+            gap: 16px;
+        }
+        .form-card h2 {
+            text-align: center;
+            margin: 0 0 8px 0;
+            color: #b3cbe7;
+            letter-spacing: 1.1px;
+            font-size: 1.35em;
+        }
+        .form-row {
+            margin-bottom: 11px;
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            color: #d6e6f2;
+            font-size: 1em;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+        input[type="text"], input[type="date"], input[type="email"], select {
+            width: 100%;
+            font-size: 1em;
+            padding: 8px 9px;
+            border-radius: 8px;
+            border: 1.5px solid #3c597f;
+            background: rgba(249,249,252,0.11);
+            color: #ebf2f5;
+            transition: border 0.15s;
+        }
+        input[type="text"]:focus, input[type="date"]:focus, input[type="email"]:focus, select:focus {
+            border: 1.7px solid #14c6d1;
+            outline: none;
+        }
+        button {
+            margin-top: 7px;
+            width: 100%;
+            padding: 10px 0;
+            background: linear-gradient(90deg,#163a56 75%,#236e61 100%);
+            border: none;
+            border-radius: 8px;
+            color: #f9fffc;
+            font-size: 1.13em;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            box-shadow: 0 3px 12px #1428490e;
+            cursor: pointer;
+            transition: background 0.18s, color 0.13s;
+        }
+        button:hover {
+            background: linear-gradient(90deg,#0d9e77 75%,#194c39 100%);
+            color: #fff;
+        }
+        .confidentiality {
+            margin-top: 14px;
+            font-size: 0.95em;
+            color: #b9d0de;
+            text-align: center;
+            opacity: 0.82;
+            letter-spacing: 0.1px;
+        }
+        @media (max-width: 600px) {
+            .form-card { padding: 20px 5vw; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-watermark"></div>
+    <div class="navbar">
+        <a href="/home">Home</a>
+    </div>
+    <div class="form-card">
+        <h2>Personal Information</h2>
+        <form method="get" action="/verify">
+            <div class="form-row">
+                <label for="full_name">Full Name</label>
+                <input type="text" id="full_name" name="full_name" required>
+            </div>
+            <div class="form-row">
+                <label for="dob">Date of Birth</label>
+                <input type="date" id="dob" name="dob" required>
+            </div>
+            <div class="form-row">
+                <label for="gender">Gender</label>
+                <select id="gender" name="gender" required>
+                    <option value="">Select...</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <label for="address">Address</label>
+                <input type="text" id="address" name="address" required>
+            </div>
+            <div class="form-row">
+                <label for="zipcode">Zip Code</label>
+                <input type="text" id="zipcode" name="zipcode" pattern="\d{5}" maxlength="5" required>
+            </div>
+            <div class="form-row">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-row">
+                <label for="phone">Phone Number</label>
+                <input type="text" id="phone" name="phone" required>
+            </div>
+            <div class="form-row">
+                <label for="relationship">Relationship with Service Member</label>
+                <select id="relationship" name="relationship" required>
+                    <option value="">Select...</option>
+                    <option>Spouse</option>
+                    <option>Parent</option>
+                    <option>Child</option>
+                    <option>Sibling</option>
+                    <option>Other</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <label for="service_member_last_name">Service Member Last Name</label>
+                <input type="text" id="service_member_last_name" name="service_member_last_name" required>
+            </div>
+            <div class="form-row">
+                <label for="service_member_id">Service Member ID</label>
+                <input type="text" id="service_member_id" name="service_member_id" required>
+            </div>
+            <button type="submit">Continue →</button>
+            <div class="confidentiality">
+                All information is strictly confidential and protected under federal law.
+            </div>
+        </form>
+    </div>
+</body>
+</html>

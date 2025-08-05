@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - OPSEC Verification</title>
+    <style>
+        body { background: #f5f7f8; font-family: Arial, sans-serif; margin:0; }
+        
+.dashbox {
+    max-width: 1100px;
+    margin: 38px auto;
+    background: #fff;
+    border-radius: 11px;
+    padding: 28px 30px 22px 30px;
+    box-shadow: 0 2px 18px #0002;
+    font-size: 1.07em;
+}
+
+        h1 { color: #173664; margin-bottom: 18px; font-size: 1.28em;}
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #bbb;
+            padding: 7px 9px;
+            font-size: 0.72em;
+        }
+        th { background: #e9f1fd; color: #183f62; }
+        tr:nth-child(even) { background: #f5f8fa; }
+        td img { max-width: 70px; border-radius: 5px;}
+        .empty { color: #a33; font-size: 0.72em;}
+    </style>
+</head>
+<body>
+    <div class="dashbox">
+        <h1>Admin Dashboard</h1>
+        {% if submissions and submissions|length > 0 %}
+        <table>
+            <tr>
+                <th>#</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Relationship</th>
+                <th>Service Member</th>
+                <th>ID Front</th>
+                <th>ID Back</th>
+                <th>Selfie</th>
+            </tr>
+            {% for sub in submissions %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ sub.personal_info.full_name }}</td>
+                <td>{{ sub.personal_info.email }}</td>
+                <td>{{ sub.personal_info.phone }}</td>
+                <td>{{ sub.personal_info.relationship }}</td>
+                <td>{{ sub.personal_info.service_member_name }}</td>
+                <td>
+                    {% if sub.id_front_url %}
+                    <img src="{{ sub.id_front_url }}" alt="ID Front">
+                    {% endif %}
+                </td>
+                <td>
+                    {% if sub.id_back_url %}
+                    <img src="{{ sub.id_back_url }}" alt="ID Back">
+                    {% endif %}
+                </td>
+                <td>
+                    {% if sub.selfie_url %}
+                    <img src="{{ sub.selfie_url }}" alt="Selfie">
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+            <div class="empty">No submissions yet.</div>
+        {% endif %}
+    </div>
+</body>
+</html>

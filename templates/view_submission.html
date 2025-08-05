@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Submission</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body { background: #1c1c1c; color: white; font-family: Arial, sans-serif; padding: 20px; }
+        img { max-width: 400px; display: block; margin-bottom: 20px; }
+        a { color: #9cf; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <a href="{{ url_for('dashboard') }}">&larr; Back to Dashboard</a>
+    <h1>Submission {{ sub.id }}</h1>
+    <p><strong>Email:</strong> {{ sub.email }}</p>
+    <p><strong>Result:</strong> {{ sub.result }}</p>
+    <p><strong>Timestamp:</strong> {{ sub.timestamp }}</p>
+    <h2>ID Image</h2>
+    <img src="{{ url_for('static', filename=sub.id_path.split('static/')[1]) }}" alt="ID Image">
+    <h2>Selfie</h2>
+    <img src="{{ url_for('static', filename=sub.selfie_path.split('static/')[1]) }}" alt="Selfie">
+</body>
+</html>
